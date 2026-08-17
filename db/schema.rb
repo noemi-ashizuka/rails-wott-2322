@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_02_23_065228) do
+ActiveRecord::Schema[8.1].define(version: 2026_08_17_084458) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -30,17 +30,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_23_065228) do
     t.bigint "user_id", null: false
     t.index ["challenge_id"], name: "index_chats_on_challenge_id"
     t.index ["user_id"], name: "index_chats_on_user_id"
-  end
-
-  create_table "help_tickets", force: :cascade do |t|
-    t.bigint "challenge_id", null: false
-    t.datetime "created_at", null: false
-    t.string "status"
-    t.string "teacher_name"
-    t.datetime "updated_at", null: false
-    t.bigint "user_id", null: false
-    t.index ["challenge_id"], name: "index_help_tickets_on_challenge_id"
-    t.index ["user_id"], name: "index_help_tickets_on_user_id"
   end
 
   create_table "messages", force: :cascade do |t|
@@ -66,7 +55,5 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_23_065228) do
 
   add_foreign_key "chats", "challenges"
   add_foreign_key "chats", "users"
-  add_foreign_key "help_tickets", "challenges"
-  add_foreign_key "help_tickets", "users"
   add_foreign_key "messages", "chats"
 end
