@@ -1,9 +1,15 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
+puts "Cleaning DB...."
+Chat.destroy_all
+Challenge.destroy_all
 
 
+puts "Creating user(s)"
+doug = User.find_by(email: 'douglas.berkley@lewagon.org')
+User.create!(email: 'douglas.berkley@lewagon.org', password: '123123') unless doug
+puts "... created #{User.count} users."
+
+
+puts "Creating challenges"
 Challenge.create(
   name: "HTML Generator",
   module: "Ruby",
@@ -161,3 +167,4 @@ Write a seed that populates your database with 5 users who each have between 5 a
 Don’t spend too much time trying to use the API. Remember that our goal here is to work with associations.
   HEREDOC
 )
+puts "... created #{Challenge.count} challenges."
