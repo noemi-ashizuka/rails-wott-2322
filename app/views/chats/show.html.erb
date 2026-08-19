@@ -16,10 +16,10 @@
   <div id="chat_title">
     <h1><%= @chat.title %></h1>
   </div>
-  <div id="messages">
+  <div id="messages" class="pb-2">
     <%= render 'messages/messages', messages: @chat.messages.order(:created_at) %>
   </div>
-  <div id="new_message" class="fixed-bottom">
+  <div id="new_message" class="fixed-bottom container">
     <%= render "messages/form", chat: @chat, message: @message %>
   </div>
 </div>

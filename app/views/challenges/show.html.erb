@@ -19,4 +19,23 @@
   <h1><%= @challenge.name %></h1>
   <%= raw(render_markdown(@challenge.content)) %>
   <%# render off_canvas here %>
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title" id="offcanvasExampleLabel">Chats</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div>
+        <% if @challenge.chats.any? %>
+          <% @challenge.chats.each do |chat| %>
+            <li>
+              <%= link_to chat.title, chat_path(chat)  %>
+            </li>
+          <% end %>
+        <% else %>
+          <li>No chats yet. <%= link_to 'Create one.', challenge_chats_path(@challenge), data: { turbo_method: :post }  %></li>
+        <% end %>
+      </div>
+    </div>
+  </div>
 </div>
