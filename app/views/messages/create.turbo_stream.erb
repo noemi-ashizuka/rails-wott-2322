@@ -1,7 +1,9 @@
-<%# we are writing Turbo stream syntax to replace that JS we just wrote in the console %>
-<%# looking for an element with "messsages" as the ID %>
+<%# we need to select where we're putting this new HTML %>
+<%# turbo_stream.whatever_action "the_html_id" %>
+<%# update, remove, append %>
 <%= turbo_stream.append "messages" do %>
-  <%= render "messages/messages", messages: @chat.messages.order(created_at: :asc).last(2) %>
+  <%= render "messages/message", message: @message %>
+  <%= render "messages/message", message: @ai_message %>
 <% end %>
 <%= turbo_stream.update "new_message" do %>
   <%= render "messages/form", chat: @chat, message: Message.new %>

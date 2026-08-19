@@ -1,6 +1,12 @@
 class ChallengesController < ApplicationController
   def index
     @challenges = Challenge.all
+    # render 'index.html.erb'
+    # format -> html, json, txt, turbo_stream
+    respond_to do |format|
+      format.html { render 'index' }
+      format.json { render json: @challenges }
+    end
   end
 
   def show

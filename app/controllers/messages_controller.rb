@@ -5,6 +5,7 @@ class MessagesController < ApplicationController
 # Provide step-by-step instructions without giving me direct solutions in bullet points, using Markdown.
 
 
+  # create normally doesn't have a view!
   def create
     @chat = Chat.find(params[:chat_id])
     @challenge = @chat.challenge
@@ -16,15 +17,11 @@ class MessagesController < ApplicationController
     if @message.save
       # give the new message's content to AI
       # create a new message with the AI's reponse
-      chat = RubyLLM.chat
-      chat.with_instructions("#{Message.system_prompt}\n This is the challenge I'm working on: #{@challenge.content}")
-      response = chat.ask(@message.content)
-      Message.create(
-        content: response.content,
-        role: 'assistant',
-        chat: @chat
-      )
-      redirect_to chat_path(@chat)
+      get_ai_response
+      # redirect_to chat_path(@chat) # redirecting to the show page, and refreshes
+      # What do i want to do after the ai and my messages get created?
+      # -> i just want to send the HTML of the new messages, not the whole page
+      # render a turbo_stream view instead
     else
       render "chats/show", status: :unprocessable_entity
     end
@@ -34,5 +31,19 @@ class MessagesController < ApplicationController
 
   def message_params
     params.require(:message).permit(:content)
+  end
+
+  def get_ai_response
+    ruby_llm_chat = RubyLLM.chat
+    @chat.messages.each do |message|
+      ruby_llm_chat.add_message(message)
+    end
+    ruby_llm_chat.with_instructions("#{Message.system_prompt}\n This is the challenge I'm working on: #{@challenge.content}")
+    response = ruby_llm_chat.ask(@message.content)
+    @ai_message = Message.create(
+      content: response.content,
+      role: 'assistant',
+      chat: @chat
+    )
   end
 end

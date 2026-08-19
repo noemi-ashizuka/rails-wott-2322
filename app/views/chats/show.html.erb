@@ -19,7 +19,7 @@
   <div id="messages">
     <%= render 'messages/messages', messages: @chat.messages.order(:created_at) %>
   </div>
-  <div id="new_message">
+  <div id="new_message" class="fixed-bottom">
     <%= render "messages/form", chat: @chat, message: @message %>
   </div>
 </div>

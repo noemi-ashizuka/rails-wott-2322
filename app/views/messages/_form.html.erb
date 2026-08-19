@@ -1,4 +1,6 @@
-<%= simple_form_for [chat, message] } do |f| %>
+<%= simple_form_for [chat, message], html: { data: { controller: 'spinner', action: "submit->spinner#start" }  } do |f| %>
   <%= f.input :content, placeholder: "Ask a question", required: true, label: false %>
   <%= f.button :submit, 'Ask LLM', class: 'btn btn-primary' %>
 <% end %>
+<%# data-controller="spinner" %>
+<%# data-action="submit->spinner#start" %>
