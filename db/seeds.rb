@@ -6,6 +6,8 @@ Challenge.destroy_all
 puts "Creating user(s)"
 doug = User.find_by(email: 'douglas.berkley@lewagon.org')
 User.create!(email: 'douglas.berkley@lewagon.org', password: '123123') unless doug
+doug = User.find_by(email: 'noemi@mail.com')
+User.create!(email: 'noemi@mail.com', password: '123123') unless doug
 puts "... created #{User.count} users."
 
 
