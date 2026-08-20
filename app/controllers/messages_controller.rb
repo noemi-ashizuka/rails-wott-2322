@@ -35,6 +35,7 @@ class MessagesController < ApplicationController
 
   def get_ai_response
     ruby_llm_chat = RubyLLM.chat
+    ruby_llm_chat.with_tool(CreateChallengeTool)
     @chat.messages.each do |message|
       ruby_llm_chat.add_message(message)
     end
