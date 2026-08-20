@@ -1,6 +1,6 @@
 class CreateChallengeTool < RubyLLM::Tool
   # this tells the LLM when to use the tool
-  description "Use this tool when you are asked to create a challenge. After creation, provide a link to the new challenge. Include the link as a markdown URL: /challenges/:challenge_id. The link should ONLY be the path provided in this example. DO not add anything to it."
+  description "Use this tool when you are asked to create a challenge. After creation, provide a link to that challenge as a markdown link using ONLY a relative path — no domain, no scheme (do not prepend http://, https://, or any hostname). Example: [Challenge Name](/challenges/42)"
   # these are the attributer the tool needs in order to run the code
   param :name, desc: "This is the name of the challenge."
   param :module_name, desc: "This the module the challenges belongs to (eg. Ruby, OOP, Rails, Front-end)"
