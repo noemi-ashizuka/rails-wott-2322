@@ -15,13 +15,19 @@ class MessagesController < ApplicationController
     @message.role = "user"
 
     if @message.save
-      # give the new message's content to AI
-      # create a new message with the AI's reponse
-      get_ai_response
-      # redirect_to chat_path(@chat) # redirecting to the show page, and refreshes
-      # What do i want to do after the ai and my messages get created?
-      # -> i just want to send the HTML of the new messages, not the whole page
-      # render a turbo_stream view instead
+      @assistant_message = Message.create(
+        content: '<i class="fa-solid fa-ellipsis fa-beat-fade"></i>',
+        role: 'assistant',
+        chat: @chat
+      )
+      # call the job
+      AiMessageJob.perform_later(@message, @assistant_message)
+
+      respond_to do |format|
+        format.html { redirect_to chat_path(@chat) }
+        format.turbo_stream # renders create.turbo_stream.erb
+      end
+
     else
       render "chats/show", status: :unprocessable_entity
     end
@@ -33,18 +39,18 @@ class MessagesController < ApplicationController
     params.require(:message).permit(:content)
   end
 
-  def get_ai_response
-    ruby_llm_chat = RubyLLM.chat
-    ruby_llm_chat.with_tool(CreateChallengeTool)
-    @chat.messages.each do |message|
-      ruby_llm_chat.add_message(message)
-    end
-    ruby_llm_chat.with_instructions("#{Message.system_prompt}\n This is the challenge I'm working on: #{@challenge.content}")
-    response = ruby_llm_chat.ask(@message.content)
-    @ai_message = Message.create(
-      content: response.content,
-      role: 'assistant',
-      chat: @chat
-    )
-  end
+  # def get_ai_response
+  #   ruby_llm_chat = RubyLLM.chat
+  #   ruby_llm_chat.with_tool(CreateChallengeTool)
+  #   @chat.messages.each do |message|
+  #     ruby_llm_chat.add_message(message)
+  #   end
+  #   ruby_llm_chat.with_instructions("#{Message.system_prompt}\n This is the challenge I'm working on: #{@challenge.content}")
+  #   response = ruby_llm_chat.ask(@message.content)
+  #   @ai_message = Message.create(
+  #     content: response.content,
+  #     role: 'assistant',
+  #     chat: @chat
+  #   )
+  # end
 end

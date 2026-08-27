@@ -5,9 +5,11 @@
     </div>
   </div>
 <% elsif message.role == "assistant" %>
-  <div class="d-flex justify-content-start mb-5">
+  <div class="d-flex justify-content-start mb-5" id="<%= dom_id(message) %>">
     <div class="px-3 pb-0 pt-3">
       <%= raw(render_markdown(message.content)) %>
     </div>
   </div>
 <% end %>
+
+<!-- dom_id is a view helper method that creates an id like this: message_11 -->
